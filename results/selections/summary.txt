@@ -1,0 +1,69 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+factor selection experiment
+========================================================================
+
+[1] composite score by factor set (selection and signs from training / validation only)
+                          n_factors  rank_ic_valid  rank_ic_test  ic_test  ls_sharpe    ls_t
+A_original_all                 78.0         0.0309        0.0292  -0.0075    -0.2946 -1.1150
+B_dedup                        65.0         0.0254        0.0259  -0.0041    -0.1198 -0.4535
+C_filter                       50.0         0.0294        0.0255  -0.0071    -0.2647 -1.0020
+D_dedup_filter                 39.0         0.0222        0.0208  -0.0033     0.0938  0.3550
+E_greedy                        9.0         0.0569        0.0398  -0.0102    -0.5009 -1.8958
+F_grid_optim_all               57.0         0.0507        0.0358  -0.0067    -0.3601 -1.3629
+G_grid_optim_selected          31.0         0.0436        0.0319   0.0005     0.0389  0.1472
+H_learn_family_original        15.0         0.0253        0.0211  -0.0035    -0.1277 -0.4834
+I_learn_family_optimised       15.0         0.0352        0.0320   0.0036     0.0785  0.2972
+J_learn_family_selected        11.0         0.0219        0.0201  -0.0002     0.0722  0.2732
+K_ae_dedup                     55.0         0.0298        0.0287  -0.0071    -0.2245 -0.8496
+K_ae_dedup_filter              38.0         0.0293        0.0257  -0.0062    -0.1199 -0.4537
+L_grouplasso_topk              11.0         0.0362        0.0400   0.0020    -0.1233 -0.4668
+
+[2] change in test RankIC relative to A_original_all
+L_grouplasso_topk           0.0108
+E_greedy                    0.0106
+F_grid_optim_all            0.0066
+I_learn_family_optimised    0.0028
+G_grid_optim_selected       0.0027
+A_original_all              0.0000
+K_ae_dedup                 -0.0005
+B_dedup                    -0.0033
+K_ae_dedup_filter          -0.0035
+C_filter                   -0.0037
+H_learn_family_original    -0.0081
+D_dedup_filter             -0.0084
+J_learn_family_selected    -0.0091
+
+[3] greedy forward selection: 9 steps, validation composite RankIC +0.0569
+     1. decay_amp_20_d90             IC +0.0487 (marginal +0.0487)
+     2. ewma_ret_fast                IC +0.0506 (marginal +0.0020)
+     3. vol_5                        IC +0.0518 (marginal +0.0012)
+     4. sign_switch_20               IC +0.0532 (marginal +0.0014)
+     5. vol_contract_streak          IC +0.0548 (marginal +0.0016)
+     6. upside_vol_20                IC +0.0557 (marginal +0.0009)
+     7. pv_corr_20                   IC +0.0558 (marginal +0.0001)
+     8. close_pos_trend_10           IC +0.0563 (marginal +0.0004)
+     9. new_low_streak_20            IC +0.0569 (marginal +0.0006)
+
+[4] factor counts (78-factor library)
+    de-duplication |rho|>0.85: 13 removed, 65 kept
+    screening: fdr 28, size 16, stability 3 (overlapping), kept 50
+    union of both rules: 39 factors
+
+[5] deep-learning branch
+    AutoEncoder: latent 13, train MSE 0.2896, kept 55 of 78 after embedding-based clustering
+    Group-lasso selector: k chosen on validation = 11
+    validation curve (top-k by group norm):
+ k  valid_rank_ic
+ 3         0.0223
+ 5         0.0303
+ 8         0.0338
+11         0.0362
+15         0.0326
+19         0.0299
+    top 10 factors by group norm: volume_cv_20, intraday_mean_5, pv_corr_20, gap_mean_5, upside_vol_20, upper_freq_10, vol_20, vol_of_vol_20, sign_switch_10, long_lower_streak
+
+[6] reading
+    F is 'tune everything', D is 'choose the subset'. Compare their
+    d_rank_ic_test: whichever is larger on the test period answered
+    the question. G and J repeat the comparison inside the optimised
+    sets, where parameter gain and selection gain are separated.

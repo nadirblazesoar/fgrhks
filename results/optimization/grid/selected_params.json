@@ -1,0 +1,484 @@
+{
+  "log_vol_trend": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.23170963858287089,
+    "icir_test": 0.13062274062870932
+  },
+  "body_std": {
+    "params": {
+      "window": 5
+    },
+    "sign": 1.0,
+    "icir_valid": 0.14980882138334,
+    "icir_test": -0.12855641925896594
+  },
+  "doji_freq": {
+    "params": {
+      "window": 20,
+      "threshold": 0.1
+    },
+    "sign": 1.0,
+    "icir_valid": 0.11577703546370019,
+    "icir_test": 0.009092638093861094
+  },
+  "close_trend": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.25231857346013026,
+    "icir_test": 0.11285065838154155
+  },
+  "abnormal_vol_freq": {
+    "params": {
+      "window": 5,
+      "threshold": 2.0
+    },
+    "sign": -1.0,
+    "icir_valid": 0.16028441869766416,
+    "icir_test": 0.12539820622072304
+  },
+  "rel_vol_mean": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.16645017393797473,
+    "icir_test": 0.1616988426677819
+  },
+  "lower_mean": {
+    "params": {
+      "window": 20
+    },
+    "sign": 1.0,
+    "icir_valid": 0.06879840238418508,
+    "icir_test": 0.07310388685814714
+  },
+  "shadow_asym": {
+    "params": {
+      "window": 20
+    },
+    "sign": -1.0,
+    "icir_valid": 0.08428888364725767,
+    "icir_test": 0.06388530568719933
+  },
+  "upper_freq": {
+    "params": {
+      "window": 20,
+      "threshold": 0.2
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1070424493488538,
+    "icir_test": 0.08497978834621803
+  },
+  "vol_asymmetry": {
+    "params": {
+      "window": 60
+    },
+    "sign": 1.0,
+    "icir_valid": 0.24865154165996828,
+    "icir_test": 0.21417127943489842
+  },
+  "rel_vol": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.144923008602354,
+    "icir_test": 0.0977781737456608
+  },
+  "ewma_ret": {
+    "params": {
+      "span": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.2388318147454099,
+    "icir_test": 0.15510885329545332
+  },
+  "up_ratio": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.24588776388590772,
+    "icir_test": 0.12302492285324351
+  },
+  "decay_ret": {
+    "params": {
+      "window": 60,
+      "decay": 0.99
+    },
+    "sign": -1.0,
+    "icir_valid": 0.22089516825102892,
+    "icir_test": 0.1487556214767583
+  },
+  "log_vol_z": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1186616507627335,
+    "icir_test": 0.0994811779620833
+  },
+  "vol_ratio": {
+    "params": {
+      "short": 10,
+      "long": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.02251758512999195,
+    "icir_test": 0.06732150897417462
+  },
+  "gap_mean": {
+    "params": {
+      "window": 10
+    },
+    "sign": 1.0,
+    "icir_valid": 0.10744914736445202,
+    "icir_test": 0.02285397485782409
+  },
+  "pv_corr": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.24472205311624343,
+    "icir_test": 0.16869440947806782
+  },
+  "body_mean": {
+    "params": {
+      "window": 3
+    },
+    "sign": 1.0,
+    "icir_valid": 0.010119088004545406,
+    "icir_test": -0.04571853143397627
+  },
+  "vol_position": {
+    "params": {
+      "window": 120
+    },
+    "sign": -1.0,
+    "icir_valid": 0.03810602882155413,
+    "icir_test": 0.13928535095995284
+  },
+  "upper_mean": {
+    "params": {
+      "window": 20
+    },
+    "sign": -1.0,
+    "icir_valid": 0.09125645456902264,
+    "icir_test": 0.04072913512827868
+  },
+  "decay_dlogvol": {
+    "params": {
+      "window": 60,
+      "decay": 0.95
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07402596184830011,
+    "icir_test": 0.09420630001526359
+  },
+  "sign_switch": {
+    "params": {
+      "window": 40
+    },
+    "sign": -1.0,
+    "icir_valid": 0.29172613053961893,
+    "icir_test": -0.05849145985671268
+  },
+  "long_lower_streak": {
+    "params": {
+      "thr_window": 60,
+      "q": 0.6
+    },
+    "sign": -1.0,
+    "icir_valid": 0.13274668154964195,
+    "icir_test": 0.05765094892806744
+  },
+  "decay_close_pos": {
+    "params": {
+      "window": 5,
+      "decay": 0.7
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1174662393977143,
+    "icir_test": 0.029381090846975308
+  },
+  "small_body_streak": {
+    "params": {
+      "thr_window": 120,
+      "q": 0.4
+    },
+    "sign": -1.0,
+    "icir_valid": 0.0929050062261148,
+    "icir_test": 0.043333307472459816
+  },
+  "new_high_streak": {
+    "params": {
+      "window": 60,
+      "cap": 10
+    },
+    "sign": -1.0,
+    "icir_valid": 0.2473851507224047,
+    "icir_test": 0.07741524737921325
+  },
+  "relvol_shrink_streak": {
+    "params": {
+      "thr_window": 60,
+      "q": 0.2
+    },
+    "sign": -1.0,
+    "icir_valid": 0.031807105498790546,
+    "icir_test": -0.0067295672144193665
+  },
+  "long_upper_streak": {
+    "params": {
+      "thr_window": 120,
+      "q": 0.8
+    },
+    "sign": 1.0,
+    "icir_valid": 0.0031635792239312057,
+    "icir_test": 0.017626033634699927
+  },
+  "low_vol_streak": {
+    "params": {
+      "vol_window": 20,
+      "thr_window": 120,
+      "q": 0.4
+    },
+    "sign": 1.0,
+    "icir_valid": 0.06416795400083632,
+    "icir_test": 0.17222638764489426
+  },
+  "close_pos_trend": {
+    "params": {
+      "window": 5
+    },
+    "sign": -1.0,
+    "icir_valid": 0.12006422738926437,
+    "icir_test": 0.06717656147022623
+  },
+  "relvol_expand_streak": {
+    "params": {
+      "thr_window": 60,
+      "q": 0.8
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07305262862149148,
+    "icir_test": 0.07849687270510815
+  },
+  "decay_body": {
+    "params": {
+      "window": 20,
+      "decay": 0.9
+    },
+    "sign": 1.0,
+    "icir_valid": -0.0023177082119473684,
+    "icir_test": -0.06696668053691102
+  },
+  "vol": {
+    "params": {
+      "window": 5
+    },
+    "sign": -1.0,
+    "icir_valid": 0.21786460380103637,
+    "icir_test": 0.16962904764499326
+  },
+  "high_amp_streak": {
+    "params": {
+      "thr_window": 250,
+      "q": 0.8
+    },
+    "sign": -1.0,
+    "icir_valid": 0.17687028775616329,
+    "icir_test": 0.22246651205598522
+  },
+  "close_pos_mean": {
+    "params": {
+      "window": 3
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1015882921010225,
+    "icir_test": 0.03952728070452201
+  },
+  "dir_consistency": {
+    "params": {
+      "window": 60
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07015720196504248,
+    "icir_test": 0.056491780583895944
+  },
+  "high_vol_streak": {
+    "params": {
+      "vol_window": 10,
+      "thr_window": 250,
+      "q": 0.8
+    },
+    "sign": -1.0,
+    "icir_valid": 0.15630520465162367,
+    "icir_test": 0.14821857508502292
+  },
+  "downside_vol": {
+    "params": {
+      "window": 10
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1425655785834495,
+    "icir_test": 0.10285369535664726
+  },
+  "upside_vol": {
+    "params": {
+      "window": 10
+    },
+    "sign": -1.0,
+    "icir_valid": 0.23149145514489047,
+    "icir_test": 0.18472768793604558
+  },
+  "decay_absret": {
+    "params": {
+      "window": 10,
+      "decay": 0.8
+    },
+    "sign": -1.0,
+    "icir_valid": 0.19826986502736177,
+    "icir_test": 0.16544842550293382
+  },
+  "big_body_streak": {
+    "params": {
+      "thr_window": 250,
+      "q": 0.7
+    },
+    "sign": 1.0,
+    "icir_valid": 0.0859773109208771,
+    "icir_test": -0.013463152986249956
+  },
+  "decay_amp": {
+    "params": {
+      "window": 60,
+      "decay": 0.8
+    },
+    "sign": -1.0,
+    "icir_valid": 0.2032089861859461,
+    "icir_test": 0.1653202949990816
+  },
+  "vol_expand_streak": {
+    "params": {
+      "window": 20,
+      "cap": 5
+    },
+    "sign": 1.0,
+    "icir_valid": 0.12205223619330091,
+    "icir_test": 0.010985891570365117
+  },
+  "yin_streak": {
+    "params": {
+      "cap": 3
+    },
+    "sign": 1.0,
+    "icir_valid": 0.09832847092098625,
+    "icir_test": 0.02205335607431541
+  },
+  "vol_contract_streak": {
+    "params": {
+      "window": 20,
+      "cap": 5
+    },
+    "sign": -1.0,
+    "icir_valid": 0.15530920397343886,
+    "icir_test": -0.005532987372503583
+  },
+  "up_streak": {
+    "params": {
+      "cap": 15
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1421178789854748,
+    "icir_test": 0.060049998664722305
+  },
+  "down_streak": {
+    "params": {
+      "cap": 10
+    },
+    "sign": 1.0,
+    "icir_valid": 0.1052384396911691,
+    "icir_test": 0.0071075517439229885
+  },
+  "yang_streak": {
+    "params": {
+      "cap": 10
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1299701510953999,
+    "icir_test": 0.07651885574905445
+  },
+  "volume_grow_streak": {
+    "params": {
+      "cap": 10
+    },
+    "sign": -1.0,
+    "icir_valid": 0.04186602599734281,
+    "icir_test": 0.03197315420583511
+  },
+  "vol_of_vol": {
+    "params": {
+      "window": 20
+    },
+    "sign": -1.0,
+    "icir_valid": -0.09359222658600537,
+    "icir_test": 0.06221844083447375
+  },
+  "volume_cv": {
+    "params": {
+      "window": 20
+    },
+    "sign": -1.0,
+    "icir_valid": 0.0045102613736568474,
+    "icir_test": 0.231387322340401
+  },
+  "volume_fall_streak": {
+    "params": {
+      "cap": 10
+    },
+    "sign": 1.0,
+    "icir_valid": 0.009412364967703368,
+    "icir_test": 0.024539903075035566
+  },
+  "intraday_mean": {
+    "params": {
+      "window": 5
+    },
+    "sign": -1.0,
+    "icir_valid": 0.14289533540342741,
+    "icir_test": 0.08711623096464559
+  },
+  "lower_freq": {
+    "params": {
+      "window": 10,
+      "threshold": 0.3
+    },
+    "sign": 1.0,
+    "icir_valid": 0.17149802153712337,
+    "icir_test": 0.0807848786386408
+  },
+  "decay_gap": {
+    "params": {
+      "window": 20,
+      "decay": 0.9
+    },
+    "sign": 1.0,
+    "icir_valid": 0.10104388346082592,
+    "icir_test": 0.03541124902659406
+  },
+  "ewma_absret": {
+    "params": {
+      "span": 10
+    },
+    "sign": -1.0,
+    "icir_valid": 0.19754833829546722,
+    "icir_test": 0.1621113273251564
+  }
+}

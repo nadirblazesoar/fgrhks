@@ -1,0 +1,67 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+diagnostics: grid
+============================================================
+families 57 | evaluated combinations 370
+
+[1] grid coverage
+    every family evaluated its full grid
+
+[2] does a validation gain survive out of sample?
+    improved on validation : 47 / 57
+    improved on test       : 31 / 57
+    improved on both       : 31 / 57
+    median delta ICIR      : validation +0.0296 | test +0.0059
+    Spearman(delta valid, delta test) = +0.406 (p=0.0017)
+
+[3] families whose parameters reverse the orientation: 8 / 57
+    body_std               valid +0.2575 | test -0.2343
+    doji_freq              valid +0.2359 | test +0.0730
+    lower_mean             valid +0.1804 | test +0.1446
+    shadow_asym            valid +0.1623 | test +0.0960
+    upper_freq             valid +0.1567 | test +0.1433
+    vol_ratio              valid +0.0939 | test +0.0941
+    relvol_shrink_streak   valid +0.0308 | test -0.0137
+    dir_consistency        valid +0.0134 | test +0.1006
+
+[4] gained on validation, lost on test: 3 families
+    body_std               valid -0.1077 -> +0.1498 | test +0.1057 -> -0.1286
+    gap_mean               valid +0.0150 -> +0.1074 | test +0.0660 -> +0.0229
+    sign_switch            valid +0.2388 -> +0.2917 | test +0.0710 -> -0.0585
+
+[5] rank of the hand-chosen parameters inside their own grid (validation)
+    median percentile 0.50 | already best 10 | top decile 11 | bottom quartile 20
+    hand parameters already optimal: down_streak, yang_streak, volume_grow_streak, vol_of_vol, volume_cv, volume_fall_streak, intraday_mean, lower_freq, decay_gap, ewma_absret
+
+[6] selected values sitting on a grid edge: 46 / 57
+    at the maximum: 40 | at the minimum: 24
+    log_vol_trend          d_valid +0.2983 d_test +0.1286  window=60+
+    body_std               d_valid +0.2575 d_test -0.2343  window=5-
+    doji_freq              d_valid +0.2359 d_test +0.0730  window=20+
+    close_trend            d_valid +0.2264 d_test +0.0358  window=60+
+    abnormal_vol_freq      d_valid +0.2191 d_test -0.0125  window=5-, threshold=2.0+
+    rel_vol_mean           d_valid +0.2116 d_test +0.0899  window=60+
+    lower_mean             d_valid +0.1804 d_test +0.1446  window=20+
+    shadow_asym            d_valid +0.1623 d_test +0.0960  window=20+
+    upper_freq             d_valid +0.1567 d_test +0.1433  window=20+, threshold=0.2-
+    vol_asymmetry          d_valid +0.1336 d_test +0.0921  window=60+
+    rel_vol                d_valid +0.1244 d_test +0.0620  window=60+
+    ewma_ret               d_valid +0.1242 d_test +0.1107  span=60+
+
+[7] top 8 by test improvement
+         family  base_icir_test  best_icir_test  delta_icir_test  delta_icir_valid
+     lower_mean         -0.0715          0.0731           0.1446            0.1804
+     upper_freq         -0.0583          0.0850           0.1433            0.1567
+  log_vol_trend          0.0020          0.1306           0.1286            0.2983
+       ewma_ret          0.0444          0.1551           0.1107            0.1242
+dir_consistency         -0.0441          0.0565           0.1006            0.0134
+    shadow_asym         -0.0321          0.0639           0.0960            0.1623
+      vol_ratio         -0.0267          0.0673           0.0941            0.0939
+  vol_asymmetry          0.1220          0.2142           0.0921            0.1336
+
+    bottom 5
+              family  base_icir_test  best_icir_test  delta_icir_test  delta_icir_valid
+            body_std          0.1057         -0.1286          -0.2343            0.2575
+         sign_switch          0.0710         -0.0585          -0.1295            0.0530
+            gap_mean          0.0660          0.0229          -0.0432            0.0924
+relvol_shrink_streak          0.0070         -0.0067          -0.0137            0.0308
+   long_lower_streak          0.0704          0.0577          -0.0127            0.0462

@@ -1,0 +1,65 @@
+decay stability across rolling windows
+============================================================
+lambda grid 0.3 .. 0.975, human reference 0.9
+
+decay_absret
+ fold train_years  valid_year  lambda_star  on_bound  rank_ic_valid  rank_ic_valid_baseline  ic_valid
+    1   2016-2018        2019        0.825     False         0.0057                  0.0038   -0.0403
+    2   2017-2019        2020        0.675     False        -0.0073                 -0.0110   -0.0748
+    3   2018-2020        2021        0.900     False         0.0409                  0.0409   -0.0129
+    4   2019-2021        2022        0.975      True         0.0493                  0.0463    0.0043
+    5   2020-2022        2023        0.975      True         0.0768                  0.0732    0.0089
+    6   2021-2023        2024        0.950     False         0.0798                  0.0790    0.0290
+    7   2022-2024        2025        0.375     False        -0.0029                 -0.0153   -0.0689
+  lambda: mean 0.811 | std 0.220 | range 0.375-0.975 | on bound 2/7
+  rank IC vs human baseline: mean gain +0.0036 | improved 6/7 | IC and RankIC sign agreement 5/7
+
+decay_amp
+ fold train_years  valid_year  lambda_star  on_bound  rank_ic_valid  rank_ic_valid_baseline  ic_valid
+    1   2016-2018        2019        0.675     False         0.0102                  0.0044   -0.0109
+    2   2017-2019        2020        0.300      True        -0.0035                 -0.0118   -0.0303
+    3   2018-2020        2021        0.875     False         0.0393                  0.0391   -0.0062
+    4   2019-2021        2022        0.950     False         0.0560                  0.0557    0.0103
+    5   2020-2022        2023        0.950     False         0.0794                  0.0784    0.0138
+    6   2021-2023        2024        0.950     False         0.0813                  0.0802    0.0340
+    7   2022-2024        2025        0.300      True        -0.0045                 -0.0156   -0.0582
+  lambda: mean 0.714 | std 0.299 | range 0.300-0.950 | on bound 2/7
+  rank IC vs human baseline: mean gain +0.0040 | improved 7/7 | IC and RankIC sign agreement 5/7
+
+decay_ret
+ fold train_years  valid_year  lambda_star  on_bound  rank_ic_valid  rank_ic_valid_baseline  ic_valid
+    1   2016-2018        2019        0.950     False         0.0459                  0.0410   -0.0130
+    2   2017-2019        2020        0.850     False         0.0149                  0.0139   -0.0608
+    3   2018-2020        2021        0.975      True         0.0418                  0.0210    0.0040
+    4   2019-2021        2022        0.975      True         0.0499                  0.0305    0.0359
+    5   2020-2022        2023        0.975      True         0.0354                  0.0277    0.0061
+    6   2021-2023        2024        0.975      True         0.0324                  0.0119    0.0186
+    7   2022-2024        2025        0.900     False         0.0452                  0.0452   -0.0219
+  lambda: mean 0.943 | std 0.049 | range 0.850-0.975 | on bound 4/7
+  rank IC vs human baseline: mean gain +0.0106 | improved 6/7 | IC and RankIC sign agreement 4/7
+
+rel_vol_mean
+ fold train_years  valid_year  lambda_star  on_bound  rank_ic_valid  rank_ic_valid_baseline  ic_valid
+    1   2016-2018        2019        0.975      True         0.0399                  0.0389    0.0342
+    2   2017-2019        2020        0.950     False         0.0214                  0.0166    0.0445
+    3   2018-2020        2021        0.975      True         0.0132                 -0.0007    0.0016
+    4   2019-2021        2022        0.975      True         0.0151                  0.0052    0.0004
+    5   2020-2022        2023        0.975      True         0.0078                 -0.0046   -0.0038
+    6   2021-2023        2024        0.400     False         0.0024                 -0.0063    0.0066
+    7   2022-2024        2025        0.925     False         0.0260                  0.0260   -0.0000
+  lambda: mean 0.882 | std 0.213 | range 0.400-0.975 | on bound 4/7
+  rank IC vs human baseline: mean gain +0.0072 | improved 7/7 | IC and RankIC sign agreement 5/7
+
+clean view: validation year before the official test period
+  decay_absret   lambda std 0.128 | mean 0.844 | gain vs baseline +0.0022 | improved 3/4
+  decay_amp      lambda std 0.291 | mean 0.700 | gain vs baseline +0.0037 | improved 4/4
+  decay_ret      lambda std 0.060 | mean 0.938 | gain vs baseline +0.0115 | improved 4/4
+  rel_vol_mean   lambda std 0.013 | mean 0.969 | gain vs baseline +0.0074 | improved 4/4
+
+transfer: lambda* from fold k applied to fold k+1
+  decay_absret   mean gain vs human baseline -0.0009 | beat baseline 3/6
+  decay_amp      mean gain vs human baseline +0.0001 | beat baseline 3/6
+  decay_ret      mean gain vs human baseline +0.0049 | beat baseline 3/6
+  rel_vol_mean   mean gain vs human baseline +0.0084 | beat baseline 6/6
+
+reading: a stable lambda across folds means the parameter is a property of the data; a wide spread means it is fitted to the regime, and the transfer row says whether that regime estimate survives the next year.

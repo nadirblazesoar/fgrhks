@@ -1,0 +1,104 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+RankIC vs long-short consistency
+========================================================================
+sets: FULL=78 | DL=11 | GREEDY=9 | INTERSECT=2
+DL and GREEDY overlap on 2 factors: pv_corr_20, upside_vol_20
+
+[train]
+           n_factors  rank_ic  rank_ic_t_nw  spread_raw_bp  spread_raw_t  spread_median_bp  spread_rank_space  monotonicity_raw  monotonicity_median  monotonicity_rank  agree_share  ic_spread_corr
+set                                                                                                                                                                                                 
+FULL              78   0.0450        6.1609        24.0633        1.9211           64.8609             0.1963            0.0424               0.9758             0.9636       0.8626          0.8955
+DL                11   0.0599        8.9634        52.1752        4.6515           79.7970             0.2337            1.0000               1.0000             1.0000       0.8733          0.8929
+GREEDY             9   0.0512        5.7222        25.4498        1.6273           74.7627             0.2103            0.3091               0.9879             1.0000       0.8940          0.9355
+INTERSECT          2   0.0538        6.7650        27.6172        2.0403           66.3407             0.1979            0.4788               0.9879             0.9879       0.8562          0.9133
+
+[valid]
+           n_factors  rank_ic  rank_ic_t_nw  spread_raw_bp  spread_raw_t  spread_median_bp  spread_rank_space  monotonicity_raw  monotonicity_median  monotonicity_rank  agree_share  ic_spread_corr
+set                                                                                                                                                                                                 
+FULL              78   0.0309        2.8139        19.6573        0.9396           52.4827             0.1403            0.1273               0.8788             0.9152       0.8750          0.9153
+DL                11   0.0362        3.7920        14.6567        0.8382           58.1605             0.1247            0.5394               0.9030             0.9273       0.8396          0.8872
+GREEDY             9   0.0569        4.0557        33.3565        1.2717           89.2754             0.1985            0.7818               1.0000             1.0000       0.8583          0.9403
+INTERSECT          2   0.0383        3.2623         6.9362        0.2975           63.8287             0.1318            0.1030               0.8909             0.7939       0.8500          0.9210
+
+[test]
+           n_factors  rank_ic  rank_ic_t_nw  spread_raw_bp  spread_raw_t  spread_median_bp  spread_rank_space  monotonicity_raw  monotonicity_median  monotonicity_rank  agree_share  ic_spread_corr
+set                                                                                                                                                                                                 
+FULL              78   0.0292        3.0353       -12.4728       -0.6885           43.6196             0.1203           -0.7697               0.8788             0.8303       0.8560          0.9029
+DL                11   0.0400        3.5833        -5.4475       -0.2646           56.2888             0.1366           -0.0788               0.9879             0.8909       0.8837          0.9420
+GREEDY             9   0.0398        2.6999       -30.0102       -1.0426           50.2277             0.1452           -0.9879               1.0000             1.0000       0.8989          0.9563
+INTERSECT          2   0.0398        2.9561       -25.3935       -0.9484           51.8689             0.1300           -0.9152               1.0000             0.9152       0.8906          0.9450
+
+[decile means, test period, raw forward return in bp]
+              0     1     2     3     4     5     6     7     8     9
+FULL       45.0  42.7  42.6  41.2  37.8  39.4  42.8  39.4  35.7  32.5
+DL         37.7  41.8  40.7  39.5  41.3  40.6  45.5  41.9  38.0  32.2
+GREEDY     55.2  53.6  47.1  42.6  38.7  35.2  36.8  33.9  30.8  25.2
+INTERSECT  50.5  47.5  46.8  42.7  37.2  40.3  38.0  39.7  31.3  25.1
+
+[decile medians, test period, raw forward return in bp]
+              0     1     2     3    4    5    6    7    8    9
+FULL      -42.4 -18.2  -7.3  -8.0 -4.0  0.7  3.5  3.8  2.0  1.2
+DL        -48.4 -21.4 -16.5 -10.9 -3.1  0.9  5.8  7.2  6.8  7.9
+GREEDY    -40.6 -19.5 -12.7 -11.1 -6.8 -4.7  2.1  2.6  5.1  9.7
+INTERSECT -46.1 -22.5  -9.7  -6.1 -4.9  1.4  4.8  4.9  5.7  5.7
+
+[share of stocks beyond +/-20% inside each decile, test period]
+                     0       1       2       3       4       5       6       7       8       9
+set       side                                                                                
+FULL      up    0.0342  0.0172  0.0123  0.0096  0.0084  0.0076  0.0072  0.0069  0.0062  0.0070
+          down  0.0050  0.0017  0.0011  0.0007  0.0007  0.0006  0.0008  0.0009  0.0008  0.0009
+DL        up    0.0319  0.0174  0.0135  0.0116  0.0093  0.0079  0.0074  0.0066  0.0062  0.0048
+          down  0.0052  0.0017  0.0011  0.0011  0.0008  0.0008  0.0007  0.0006  0.0007  0.0004
+GREEDY    up    0.0403  0.0211  0.0141  0.0112  0.0084  0.0066  0.0056  0.0042  0.0035  0.0016
+          down  0.0065  0.0020  0.0013  0.0007  0.0007  0.0007  0.0005  0.0004  0.0003  0.0001
+INTERSECT up    0.0362  0.0198  0.0145  0.0112  0.0090  0.0068  0.0055  0.0057  0.0046  0.0032
+          down  0.0055  0.0018  0.0013  0.0008  0.0009  0.0007  0.0006  0.0006  0.0006  0.0006
+
+[decile means, test period, rank-space label]
+               0      1      2      3      4      5      6      7      8      9
+FULL      -0.102 -0.035 -0.005  0.004  0.008  0.020  0.034  0.030  0.028  0.019
+DL        -0.103 -0.039 -0.022 -0.006  0.011  0.016  0.035  0.039  0.035  0.034
+GREEDY    -0.104 -0.037 -0.016 -0.004  0.006  0.013  0.029  0.034  0.038  0.042
+INTERSECT -0.102 -0.045 -0.014 -0.004  0.007  0.026  0.030  0.039  0.036  0.028
+
+[year by year, test period]
+      set  year  rank_ic  spread_bp  agree
+     FULL  2023   0.0236    -9.4235 0.8595
+     FULL  2024   0.0345    18.6530 0.8595
+     FULL  2025   0.0296   -47.2223 0.8487
+       DL  2023   0.0396    -6.4003 0.8636
+       DL  2024   0.0644    39.4146 0.9050
+       DL  2025   0.0157   -50.0948 0.8824
+   GREEDY  2023   0.0447    -3.7144 0.8719
+   GREEDY  2024   0.0641     3.7565 0.9298
+   GREEDY  2025   0.0103   -91.0822 0.8950
+INTERSECT  2023   0.0487    -5.8926 0.8512
+INTERSECT  2024   0.0617    25.5685 0.9008
+INTERSECT  2025   0.0085   -97.0406 0.9202
+
+[per-date spread distribution, raw label]
+      set period  n_factors  mean_bp  median_bp  sd_bp  skew  kurt  q05_bp  q95_bp   min_bp  neg_share  trimmed_mean_bp
+     FULL  train         78    24.06      36.70 252.74 -0.25  2.93 -358.16  417.24 -1228.74       0.44            25.70
+     FULL  valid         78    19.66      18.24 269.76  0.22  0.23 -432.13  490.93  -718.83       0.48            15.73
+     FULL   test         78   -12.47     -11.39 300.59  0.44  2.89 -502.14  470.77  -955.56       0.52           -16.79
+       DL  train         11    52.18      60.64 211.57 -0.17  1.37 -283.57  386.06  -945.83       0.38            53.23
+       DL  valid         11    14.66      10.43 213.44  0.31  0.44 -337.61  398.65  -504.45       0.48            10.89
+       DL   test         11    -5.45       5.55 313.55 -0.12  1.36 -516.55  498.47 -1098.70       0.49            -5.08
+   GREEDY  train          9    25.45      37.57 289.17 -0.17  1.29 -457.03  478.15 -1174.71       0.43            27.96
+   GREEDY  valid          9    33.36      24.18 306.22  0.27 -0.14 -464.30  582.75  -655.64       0.47            27.66
+   GREEDY   test          9   -30.01     -13.62 425.34 -0.92  6.07 -703.98  636.87 -2904.80       0.51           -22.60
+INTERSECT  train          2    27.62      28.93 248.88 -0.19  1.16 -374.47  419.53 -1083.20       0.42            29.05
+INTERSECT  valid          2     6.94      -7.01 272.40  0.09  0.37 -436.04  472.77  -846.43       0.51             5.39
+INTERSECT   test          2   -25.39      -3.96 396.09 -0.93  4.65 -663.22  550.17 -2503.27       0.50           -14.51
+
+[reading]
+  agree_share 0.85-0.90 with a binomial p of 0 means the daily IC and
+  the daily spread almost always share a sign: they are not independent.
+  Their levels still disagree, and the cause is two different averages:
+  (a) inside a decile, the mean label sits far from the median one, so a
+      mean-spread can be negative while the median-spread is positive;
+  (b) across dates, the spread series has fat tails (sd ~300bp, min < -900bp),
+      so the average day and the average P&L are different objects.
+  Read (a) as 'which stocks carry the mean' and (b) as 'how often the sign
+  holds'; a set is consistent only when IC, mean spread, median spread and
+  the decile profile agree, and the report must name the statistic used.

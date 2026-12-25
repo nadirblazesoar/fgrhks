@@ -1,0 +1,63 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+methods: ['decay', 'free', 'free_reg', 'grid', 'random']
+families: 57
+=== all families available per method ===
+  method  families  improved_valid  median_delta_valid  improved_test  median_delta_test  transfer_ratio  sign_flips
+   decay        15               8              0.0003             11             0.0036         10.5106           2
+  random        57              47              0.0027             34             0.0004          0.1583           7
+free_reg        15              12              0.0004             10             0.0001          0.1386           0
+    grid        57              42              0.0030             28             0.0000          0.0000           8
+    free        15               5             -0.0033              6            -0.0013          0.4047           5
+=== equal footing (15 families, every method) ===
+  method  families  improved_valid  median_delta_valid  improved_test  median_delta_test  transfer_ratio  sign_flips
+   decay        15               8              0.0003             11             0.0036         10.5106           2
+    grid        15              11              0.0063              9             0.0034          0.5395           1
+  random        15              12              0.0039             11             0.0019          0.4859           1
+free_reg        15              12              0.0004             10             0.0001          0.1386           0
+    free        15               5             -0.0033              6            -0.0013          0.4047           5
+
+=== head to head on the test period (delta IC) ===
+method            decay    free  free_reg    grid  random  winner
+family                                                           
+body_mean        0.0036  0.0022    0.0006  0.0034  0.0009   decay
+close_pos_mean   0.0001  0.0016    0.0006  0.0049  0.0024    grid
+decay_absret    -0.0210 -0.0191    0.0001 -0.0006  0.0003  random
+decay_amp       -0.0033 -0.0100   -0.0000  0.0007  0.0006    grid
+decay_body       0.0023  0.0011   -0.0002 -0.0004 -0.0009   decay
+decay_close_pos -0.0043 -0.0082   -0.0010 -0.0011 -0.0010  random
+decay_dlogvol   -0.0034 -0.0067    0.0000  0.0050  0.0019    grid
+decay_gap        0.0069  0.0033    0.0000  0.0000 -0.0001   decay
+decay_ret        0.0054 -0.0405    0.0006  0.0074  0.0065    grid
+gap_mean         0.0025  0.0026    0.0005 -0.0059 -0.0084    free
+intraday_mean    0.0129 -0.0107    0.0001  0.0000  0.0100   decay
+lower_mean       0.0206 -0.0020    0.0008  0.0208  0.0194    grid
+rel_vol_mean     0.0120 -0.0011   -0.0006  0.0124  0.0079    grid
+up_ratio         0.0062 -0.0013    0.0017  0.0093  0.0103  random
+upper_mean       0.0061  0.0060   -0.0006  0.0067  0.0039    grid
+
+wins per method:
+winner
+grid      7
+decay     4
+random    3
+free      1
+
+=== baseline level of the shared families (test period) ===
+         family  base_ic_valid  base_ic_test
+      decay_amp         0.0487        0.0477
+   decay_absret         0.0438        0.0453
+      decay_ret         0.0193        0.0259
+  intraday_mean         0.0228        0.0152
+   rel_vol_mean        -0.0050        0.0093
+       gap_mean         0.0013        0.0087
+       up_ratio         0.0176        0.0086
+  decay_dlogvol         0.0018        0.0071
+decay_close_pos         0.0096        0.0058
+      decay_gap         0.0083        0.0043
+
+
+=== grid vs random on test-period ICIR ===
+winner_test
+grid      40
+random    16
+tie        1

@@ -1,0 +1,41 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+diagnostics: learnable
+============================================================
+families 15
+
+[2] does a validation gain survive out of sample?
+    improved on validation : 22 / 45
+    improved on test       : 25 / 45
+    improved on both       : 17 / 45
+    median delta ICIR      : validation -0.0008 | test +0.0017
+    Spearman(delta valid, delta test) = +0.545 (p=0.0001)
+
+[3] families whose parameters reverse the orientation: 7 / 45
+    decay_ret              valid -0.1029 | test -0.2105
+    decay_dlogvol          valid -0.0114 | test -0.0557
+    decay_close_pos        valid -0.0129 | test -0.0500
+    upper_mean             valid -0.0355 | test +0.0520
+    upper_mean             valid -0.0397 | test +0.0528
+    lower_mean             valid +0.1797 | test +0.1441
+    close_pos_mean         valid -0.0785 | test +0.0117
+
+[4] gained on validation, lost on test: 0 families
+
+[7] top 8 by test improvement
+       family  base_icir_test  best_icir_test  delta_icir_test  delta_icir_valid
+   lower_mean         -0.0715          0.0725           0.1441            0.1797
+ rel_vol_mean          0.0718          0.1589           0.0871            0.2053
+intraday_mean          0.0871          0.1440           0.0569           -0.0033
+   upper_mean         -0.0175          0.0352           0.0528           -0.0397
+   upper_mean         -0.0175          0.0344           0.0520           -0.0355
+    decay_gap          0.0354          0.0857           0.0502           -0.0246
+     up_ratio          0.0655          0.1089           0.0434           -0.0035
+    body_mean         -0.0787         -0.0433           0.0354            0.0777
+
+    bottom 5
+         family  base_icir_test  best_icir_test  delta_icir_test  delta_icir_valid
+      decay_ret          0.1321         -0.0784          -0.2105           -0.1029
+  intraday_mean          0.0871          0.0250          -0.0621           -0.1165
+  decay_dlogvol          0.0592          0.0036          -0.0557           -0.0114
+decay_close_pos          0.0351         -0.0149          -0.0500           -0.0129
+decay_close_pos          0.0351          0.0089          -0.0263           -0.0321

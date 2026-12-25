@@ -1,0 +1,92 @@
+{
+  "decay_ret": {
+    "series": "ret",
+    "window": 60,
+    "prior": "decay 0.9 over 20 lags",
+    "prior_window": 20
+  },
+  "decay_absret": {
+    "series": "absret",
+    "window": 60,
+    "prior": "decay 0.9 over 20 lags",
+    "prior_window": 20
+  },
+  "decay_amp": {
+    "series": "amp",
+    "window": 60,
+    "prior": "decay 0.9 over 20 lags",
+    "prior_window": 20
+  },
+  "decay_dlogvol": {
+    "series": "dlog_vol",
+    "window": 60,
+    "prior": "decay 0.9 over 20 lags",
+    "prior_window": 20
+  },
+  "decay_gap": {
+    "series": "gap",
+    "window": 60,
+    "prior": "decay 0.9 over 20 lags",
+    "prior_window": 20
+  },
+  "decay_body": {
+    "series": "body",
+    "window": 20,
+    "prior": "decay 0.8 over 10 lags",
+    "prior_window": 10
+  },
+  "decay_close_pos": {
+    "series": "close_pos",
+    "window": 20,
+    "prior": "decay 0.8 over 10 lags",
+    "prior_window": 10
+  },
+  "body_mean": {
+    "series": "body",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  },
+  "upper_mean": {
+    "series": "upper",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  },
+  "lower_mean": {
+    "series": "lower",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  },
+  "close_pos_mean": {
+    "series": "close_pos",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  },
+  "gap_mean": {
+    "series": "gap",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  },
+  "intraday_mean": {
+    "series": "intraday",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  },
+  "rel_vol_mean": {
+    "series": "rel_vol_5",
+    "window": 60,
+    "prior": "uniform 20",
+    "prior_window": 20
+  },
+  "up_ratio": {
+    "series": "pos_ret",
+    "window": 20,
+    "prior": "uniform 5",
+    "prior_window": 5
+  }
+}

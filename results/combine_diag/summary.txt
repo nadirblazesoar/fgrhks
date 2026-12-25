@@ -1,0 +1,75 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+why equal weights win, and what can be done about the MLP
+================================================================================================
+
+[0] are the arms distinguishable? paired test on the rebalances
+   set  a   b   n  mean_diff_bp  sd_diff_bp     t     p  diff_ann  ret_corr
+    DL EW ICW 145         6.176      58.249 1.277 0.204     0.031     0.967
+    DL EW MLP 145         3.722      66.503 0.674 0.501     0.019     0.958
+GREEDY EW ICW 145         6.895      53.373 1.556 0.122     0.035     0.963
+GREEDY EW MLP 145         5.836      74.796 0.940 0.349     0.029     0.935
+
+[1] training-period IC of each member, with its sampling error
+
+  DL:
+           factor  train_ic     se    t_nw
+       gap_mean_5    0.0109 0.0030  2.3257
+    upper_freq_10    0.0004 0.0023  0.0840
+   sign_switch_10   -0.0075 0.0023 -1.7953
+long_lower_streak   -0.0149 0.0024 -5.8431
+    vol_of_vol_20   -0.0186 0.0029 -3.4318
+  high_vol_streak   -0.0190 0.0029 -3.6506
+           vol_20   -0.0258 0.0069 -2.0386
+    upside_vol_20   -0.0328 0.0058 -3.0815
+  intraday_mean_5   -0.0341 0.0045 -4.6436
+     volume_cv_20   -0.0437 0.0029 -7.9269
+       pv_corr_20   -0.0505 0.0035 -7.8498
+    best-worst difference +0.0614 (paired NW t +7.29); 22/55 pairwise differences reach |t|>3
+
+  GREEDY:
+             factor  train_ic     se    t_nw
+     sign_switch_20   -0.0026 0.0022 -0.6249
+  new_low_streak_20   -0.0038 0.0026 -0.9939
+vol_contract_streak   -0.0083 0.0023 -2.8738
+              vol_5   -0.0150 0.0056 -1.4953
+ close_pos_trend_10   -0.0238 0.0032 -4.9579
+   decay_amp_20_d90   -0.0251 0.0069 -1.9882
+      ewma_ret_fast   -0.0254 0.0045 -4.1777
+      upside_vol_20   -0.0328 0.0058 -3.0815
+         pv_corr_20   -0.0505 0.0035 -7.8498
+    best-worst difference +0.0480 (paired NW t +6.55); 7/36 pairwise differences reach |t|>3
+
+[2] shrinkage from IC weights to equal weights
+   set  lam  max_weight  effective_n  valid_ic  valid_t  test_ic  test_t  gross_ann  net_ann  gross_sharpe  excess_ann  mean_bp  mean_bp_clip20  gross_ann_clip20
+    DL 0.00      0.1956       7.8703    0.0360   3.4682   0.0412  3.4766     0.1169   0.0650        0.7481     -0.1080  23.1894         20.9711            0.1057
+    DL 0.25      0.1694       8.9892    0.0366   3.5671   0.0416  3.5162     0.1198   0.0667        0.7441     -0.1051  23.7655         20.8565            0.1051
+    DL 0.50      0.1433      10.0053    0.0371   3.6734   0.0418  3.5538     0.1269   0.0720        0.8004     -0.0980  25.1771         21.5278            0.1085
+    DL 0.75      0.1171      10.7332    0.0370   3.7483   0.0414  3.5832     0.1271   0.0698        0.7977     -0.0978  25.2260         21.7158            0.1094
+    DL 1.00      0.0909      11.0000    0.0362   3.7920   0.0400  3.5833     0.1480   0.0870        0.9081     -0.0769  29.3658         25.1551            0.1268
+GREEDY 0.00      0.2696       6.0665    0.0501   3.7974   0.0410  2.8937     0.0890   0.0322        0.6521     -0.1359  17.6585         17.5634            0.0885
+GREEDY 0.25      0.2299       7.0754    0.0524   3.8696   0.0414  2.8502     0.1028   0.0436        0.7804     -0.1221  20.3879         20.3171            0.1024
+GREEDY 0.50      0.1903       8.0293    0.0545   3.9418   0.0415  2.8082     0.1123   0.0500        0.8793     -0.1126  22.2743         22.1194            0.1115
+GREEDY 0.75      0.1507       8.7360    0.0562   4.0114   0.0411  2.7573     0.1134   0.0487        0.9168     -0.1115  22.4985         22.3429            0.1126
+GREEDY 1.00      0.1111       9.0000    0.0569   4.0557   0.0398  2.6999     0.1238   0.0560        1.0189     -0.1011  24.5539         24.2999            0.1225
+
+[3] MLP ladder (validation picks the variant, test is reported once)
+   set     variant  seeds  best_epoch   beta  nonlinear_norm  valid_ic  valid_t  test_ic  test_t  gross_ann  net_ann  gross_sharpe  excess_ann  mean_bp  mean_bp_clip20  seed_valid_sd
+    DL          EW      1         NaN    NaN             NaN    0.0362   3.7920   0.0400  3.5833     0.1480   0.0870        0.9081     -0.0769  29.3658         25.1551            NaN
+    DL         ICW      1         NaN    NaN             NaN    0.0360   3.4682   0.0412  3.4766     0.1169   0.0650        0.7481     -0.1080  23.1894         20.9711            NaN
+    DL   MLP_plain      1        35.0    NaN             NaN    0.0356   3.5975   0.0384  3.6945     0.1292   0.0670        0.7927     -0.0956  25.6438         23.2058            NaN
+    DL         RES      1         5.0 0.9521          2.5453    0.0348   3.5620   0.0396  3.7657     0.1411   0.0804        0.8042     -0.0837  28.0056         23.2305            NaN
+    DL  RES_wide64      1        15.0 0.9570          5.1239    0.0363   3.6790   0.0366  3.4551     0.1279   0.0665        0.7819     -0.0970  25.3690         21.2822            NaN
+    DL RES_reg_ens      5        28.0 0.8934          1.1595    0.0371   3.8166   0.0406  3.6329     0.1348   0.0743        0.8202     -0.0901  26.7444         22.6366         0.0008
+GREEDY          EW      1         NaN    NaN             NaN    0.0569   4.0557   0.0398  2.6999     0.1238   0.0560        1.0189     -0.1011  24.5539         24.2999            NaN
+GREEDY         ICW      1         NaN    NaN             NaN    0.0501   3.7974   0.0410  2.8937     0.0890   0.0322        0.6521     -0.1359  17.6585         17.5634            NaN
+GREEDY   MLP_plain      1        20.0    NaN             NaN    0.0481   4.3610   0.0361  3.0595     0.0943   0.0247        0.6528     -0.1306  18.7179         17.6332            NaN
+GREEDY         RES      1         5.0 0.9469          2.5107    0.0535   4.0540   0.0383  2.7879     0.1198   0.0487        0.9404     -0.1051  23.7632         23.5337            NaN
+GREEDY  RES_wide64      1        45.0 0.8676          5.6787    0.0482   5.6578   0.0325  3.9682     0.2342   0.1567        1.1555      0.0093  46.4715         38.3394            NaN
+GREEDY RES_reg_ens      5         5.0 0.9835          1.5905    0.0567   4.1039   0.0396  2.7184     0.1211   0.0530        0.9948     -0.1038  24.0336         23.7948         0.0001
+
+[4] reading
+  If the best-worst member IC is inside one standard error, an IC
+  weighting rule is fitting noise, and 1/k is the estimator with the
+  smallest variance around the same mean. The residual model starts
+  exactly at 1/k, so beta~1 and ||g||~0 after training means the
+  nonlinearity found nothing the linear prior did not already have.

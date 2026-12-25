@@ -1,0 +1,17 @@
+﻿statistic,value
+N stocks,792
+N trading days,2430
+Sample start,2016-01-04
+Sample end,2025-12-31
+N stock-day observations,1608793
+Mean daily return (bp),6.66
+Daily return std (bp),256.4
+Skewness (pooled),0.62
+Excess kurtosis (pooled),5.5
+Mean pairwise correlation,0.22
+"First PC share, mean (%)",24.6
+"EW market volatility, annualised (%)",20.3
+"Cross-sectional dispersion, mean (bp)",215.7
+Median annualised volatility (%),40.1
+Median Sharpe ratio,0.41
+Median maximum drawdown (%),-62.1

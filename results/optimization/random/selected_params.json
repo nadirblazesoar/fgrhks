@@ -1,0 +1,484 @@
+{
+  "body_std": {
+    "params": {
+      "window": 6
+    },
+    "sign": 1.0,
+    "icir_valid": 0.13172106156440208,
+    "icir_test": -0.09566539141789797
+  },
+  "doji_freq": {
+    "params": {
+      "window": 13,
+      "threshold": 0.073
+    },
+    "sign": 1.0,
+    "icir_valid": 0.10241803012393923,
+    "icir_test": 0.06256735084050175
+  },
+  "rel_vol_mean": {
+    "params": {
+      "window": 49
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1686410323348143,
+    "icir_test": 0.12902473011267937
+  },
+  "log_vol_trend": {
+    "params": {
+      "window": 48
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1350847767978465,
+    "icir_test": 0.058129433377549
+  },
+  "upper_freq": {
+    "params": {
+      "window": 18,
+      "threshold": 0.342
+    },
+    "sign": -1.0,
+    "icir_valid": 0.14284355755966224,
+    "icir_test": 0.06589825116732591
+  },
+  "close_trend": {
+    "params": {
+      "window": 50
+    },
+    "sign": -1.0,
+    "icir_valid": 0.21665233235363535,
+    "icir_test": 0.11305073857348459
+  },
+  "lower_mean": {
+    "params": {
+      "window": 12
+    },
+    "sign": 1.0,
+    "icir_valid": 0.05229850781243836,
+    "icir_test": 0.06799601844900434
+  },
+  "vol_asymmetry": {
+    "params": {
+      "window": 50
+    },
+    "sign": 1.0,
+    "icir_valid": 0.2756599453724627,
+    "icir_test": 0.2012238785118271
+  },
+  "up_ratio": {
+    "params": {
+      "window": 44
+    },
+    "sign": -1.0,
+    "icir_valid": 0.2964496638861518,
+    "icir_test": 0.13173256629924554
+  },
+  "shadow_asym": {
+    "params": {
+      "window": 19
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07338250859830033,
+    "icir_test": 0.05526232833820328
+  },
+  "abnormal_vol_freq": {
+    "params": {
+      "window": 6,
+      "threshold": 1.8205
+    },
+    "sign": -1.0,
+    "icir_valid": 0.09075757548350726,
+    "icir_test": 0.11810812142063809
+  },
+  "gap_mean": {
+    "params": {
+      "window": 14
+    },
+    "sign": 1.0,
+    "icir_valid": 0.15594084931598973,
+    "icir_test": 0.0025875696072065464
+  },
+  "pv_corr": {
+    "params": {
+      "window": 53
+    },
+    "sign": -1.0,
+    "icir_valid": 0.2778644882749078,
+    "icir_test": 0.15789909769878166
+  },
+  "ewma_ret": {
+    "params": {
+      "span": 57
+    },
+    "sign": -1.0,
+    "icir_valid": 0.22957890327146,
+    "icir_test": 0.15667635693810772
+  },
+  "decay_ret": {
+    "params": {
+      "window": 51,
+      "decay": 0.969
+    },
+    "sign": -1.0,
+    "icir_valid": 0.2228135678019663,
+    "icir_test": 0.1491268195288875
+  },
+  "vol_ratio": {
+    "params": {
+      "short": 8,
+      "long": 50
+    },
+    "sign": -1.0,
+    "icir_valid": 0.028657238085118553,
+    "icir_test": 0.04999548134301982
+  },
+  "body_mean": {
+    "params": {
+      "window": 17
+    },
+    "sign": 1.0,
+    "icir_valid": 0.03048576553123818,
+    "icir_test": -0.06333655327815062
+  },
+  "rel_vol": {
+    "params": {
+      "window": 59
+    },
+    "sign": -1.0,
+    "icir_valid": 0.10101697994197789,
+    "icir_test": 0.0719256197982688
+  },
+  "new_high_streak": {
+    "params": {
+      "window": 45,
+      "cap": 14
+    },
+    "sign": -1.0,
+    "icir_valid": 0.28212404033355015,
+    "icir_test": 0.06617752744335031
+  },
+  "upper_mean": {
+    "params": {
+      "window": 16
+    },
+    "sign": -1.0,
+    "icir_valid": 0.08764352269545689,
+    "icir_test": 0.016734848610502753
+  },
+  "log_vol_z": {
+    "params": {
+      "window": 51
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07000601406493633,
+    "icir_test": 0.06775098540850388
+  },
+  "sign_switch": {
+    "params": {
+      "window": 14
+    },
+    "sign": -1.0,
+    "icir_valid": 0.29219591379791493,
+    "icir_test": -0.04392502819960187
+  },
+  "close_pos_trend": {
+    "params": {
+      "window": 6
+    },
+    "sign": -1.0,
+    "icir_valid": 0.13691533631171857,
+    "icir_test": 0.05219315916991405
+  },
+  "vol_position": {
+    "params": {
+      "window": 108
+    },
+    "sign": -1.0,
+    "icir_valid": 0.0006363798647928397,
+    "icir_test": 0.13132070602160265
+  },
+  "long_lower_streak": {
+    "params": {
+      "thr_window": 115,
+      "q": 0.6145
+    },
+    "sign": -1.0,
+    "icir_valid": 0.12111825553127346,
+    "icir_test": 0.05357709806868122
+  },
+  "small_body_streak": {
+    "params": {
+      "thr_window": 86,
+      "q": 0.3976
+    },
+    "sign": -1.0,
+    "icir_valid": 0.08413126926677822,
+    "icir_test": 0.04037929675371028
+  },
+  "decay_close_pos": {
+    "params": {
+      "window": 6,
+      "decay": 0.7338
+    },
+    "sign": -1.0,
+    "icir_valid": 0.10115140710304638,
+    "icir_test": 0.029662035782317086
+  },
+  "relvol_expand_streak": {
+    "params": {
+      "thr_window": 181,
+      "q": 0.6355
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07389803398923846,
+    "icir_test": 0.06640203997266253
+  },
+  "decay_dlogvol": {
+    "params": {
+      "window": 47,
+      "decay": 0.9346
+    },
+    "sign": -1.0,
+    "icir_valid": 0.04504763542734811,
+    "icir_test": 0.0732177844434857
+  },
+  "decay_body": {
+    "params": {
+      "window": 17,
+      "decay": 0.8895
+    },
+    "sign": 1.0,
+    "icir_valid": -0.0013661088420141166,
+    "icir_test": -0.07242874069249254
+  },
+  "long_upper_streak": {
+    "params": {
+      "thr_window": 72,
+      "q": 0.7685
+    },
+    "sign": 1.0,
+    "icir_valid": -0.0011449630071549287,
+    "icir_test": 0.021640360977869543
+  },
+  "relvol_shrink_streak": {
+    "params": {
+      "thr_window": 185,
+      "q": 0.3719
+    },
+    "sign": 1.0,
+    "icir_valid": 0.02477849657146629,
+    "icir_test": 0.022520553658460462
+  },
+  "upside_vol": {
+    "params": {
+      "window": 35
+    },
+    "sign": -1.0,
+    "icir_valid": 0.24832359116788527,
+    "icir_test": 0.17014644263673687
+  },
+  "vol": {
+    "params": {
+      "window": 5
+    },
+    "sign": -1.0,
+    "icir_valid": 0.20857781341008033,
+    "icir_test": 0.15801009837951038
+  },
+  "high_vol_streak": {
+    "params": {
+      "vol_window": 11,
+      "thr_window": 177,
+      "q": 0.731
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1601170852412599,
+    "icir_test": 0.13828952623786175
+  },
+  "high_amp_streak": {
+    "params": {
+      "thr_window": 170,
+      "q": 0.7277
+    },
+    "sign": -1.0,
+    "icir_valid": 0.16646373078717094,
+    "icir_test": 0.21752721188577392
+  },
+  "low_vol_streak": {
+    "params": {
+      "vol_window": 12,
+      "thr_window": 178,
+      "q": 0.3848
+    },
+    "sign": 1.0,
+    "icir_valid": 0.043572170296437486,
+    "icir_test": 0.14853200715140083
+  },
+  "decay_gap": {
+    "params": {
+      "window": 15,
+      "decay": 0.9482
+    },
+    "sign": 1.0,
+    "icir_valid": 0.10973355729038355,
+    "icir_test": 0.03440529577312235
+  },
+  "big_body_streak": {
+    "params": {
+      "thr_window": 167,
+      "q": 0.6441
+    },
+    "sign": 1.0,
+    "icir_valid": 0.08706516523600218,
+    "icir_test": -0.010086833694960313
+  },
+  "decay_absret": {
+    "params": {
+      "window": 10,
+      "decay": 0.8341
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1973708463085432,
+    "icir_test": 0.1615331823321073
+  },
+  "downside_vol": {
+    "params": {
+      "window": 21
+    },
+    "sign": -1.0,
+    "icir_valid": 0.13565870774119954,
+    "icir_test": 0.10506724672169308
+  },
+  "volume_cv": {
+    "params": {
+      "window": 24
+    },
+    "sign": -1.0,
+    "icir_valid": 0.006975241651869836,
+    "icir_test": 0.18249846673742667
+  },
+  "intraday_mean": {
+    "params": {
+      "window": 13
+    },
+    "sign": -1.0,
+    "icir_valid": 0.14454658137015988,
+    "icir_test": 0.13447206866160363
+  },
+  "decay_amp": {
+    "params": {
+      "window": 45,
+      "decay": 0.8243
+    },
+    "sign": -1.0,
+    "icir_valid": 0.20220090666286214,
+    "icir_test": 0.16258692409652561
+  },
+  "yin_streak": {
+    "params": {
+      "cap": 4
+    },
+    "sign": 1.0,
+    "icir_valid": 0.09768623980987122,
+    "icir_test": 0.01996014614812192
+  },
+  "down_streak": {
+    "params": {
+      "cap": 4
+    },
+    "sign": 1.0,
+    "icir_valid": 0.10542871647017597,
+    "icir_test": 0.006957327175518504
+  },
+  "volume_fall_streak": {
+    "params": {
+      "cap": 7
+    },
+    "sign": 1.0,
+    "icir_valid": 0.00941336471098454,
+    "icir_test": 0.02453742777866053
+  },
+  "yang_streak": {
+    "params": {
+      "cap": 9
+    },
+    "sign": -1.0,
+    "icir_valid": 0.12997090130891056,
+    "icir_test": 0.07651934765477122
+  },
+  "up_streak": {
+    "params": {
+      "cap": 18
+    },
+    "sign": -1.0,
+    "icir_valid": 0.1421178789854748,
+    "icir_test": 0.060049998664722305
+  },
+  "volume_grow_streak": {
+    "params": {
+      "cap": 11
+    },
+    "sign": -1.0,
+    "icir_valid": 0.041866025997342814,
+    "icir_test": 0.031973126176069254
+  },
+  "ewma_absret": {
+    "params": {
+      "span": 7
+    },
+    "sign": -1.0,
+    "icir_valid": 0.19602288711931762,
+    "icir_test": 0.16050276144734746
+  },
+  "close_pos_mean": {
+    "params": {
+      "window": 4
+    },
+    "sign": -1.0,
+    "icir_valid": 0.07684605523977937,
+    "icir_test": 0.023098721917606688
+  },
+  "vol_contract_streak": {
+    "params": {
+      "window": 20,
+      "cap": 6
+    },
+    "sign": -1.0,
+    "icir_valid": 0.14582428408409287,
+    "icir_test": -0.0037867438013084
+  },
+  "vol_of_vol": {
+    "params": {
+      "window": 43
+    },
+    "sign": -1.0,
+    "icir_valid": -0.10451198995082789,
+    "icir_test": -0.07316013150218255
+  },
+  "vol_expand_streak": {
+    "params": {
+      "window": 17,
+      "cap": 11
+    },
+    "sign": 1.0,
+    "icir_valid": 0.10527857609518483,
+    "icir_test": -0.03188785696550101
+  },
+  "dir_consistency": {
+    "params": {
+      "window": 19
+    },
+    "sign": -1.0,
+    "icir_valid": 0.024498251259042075,
+    "icir_test": -0.014754257506364213
+  },
+  "lower_freq": {
+    "params": {
+      "window": 9,
+      "threshold": 0.2422
+    },
+    "sign": 1.0,
+    "icir_valid": 0.13007004962510135,
+    "icir_test": 0.09607551930521097
+  }
+}

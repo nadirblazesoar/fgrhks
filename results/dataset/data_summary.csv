@@ -1,0 +1,12 @@
+﻿item,value
+n_stocks,792
+n_dates,2430
+start,2016-01-04
+end,2025-12-31
+label_horizon,5
+purge_days,5
+dropped_stocks,sh600595
+n_features,11
+features,"ret, gap, intraday, amp, body, upper, lower, close_pos, rel_vol_5, rel_vol_20, dlog_vol"
+labels,"y_cc, y_oc"
+masks,"tradable, limit_hit, not_fresh, label_ok, has_volume, sample_ok"

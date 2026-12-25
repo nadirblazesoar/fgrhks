@@ -1,0 +1,60 @@
+weighting rules on the selected sets
+================================================================================================
+basket = top 10% equal weight, 5-day non-overlapping rebalance, cost 20 bp on realised turnover
+
+[1] does the ranking carry information? (slope = bp per 10pp of rank)
+   set arm  n_factors  n_params  train_rank_ic  valid_rank_ic  test_rank_ic  test_t_nw  decile_mono  slope_train  slope_test  slope_test_t  slope_w_train  slope_w_test  slope_w_test_t  slope_test_pos_share
+    DL  EW         11         0          0.060          0.036         0.040      3.583       -0.079        4.827      -1.617        -1.404          4.069        -0.328          -0.295                 0.500
+    DL ICW         11         0          0.066          0.036         0.041      3.477       -0.927        3.932      -2.739        -2.204          4.037        -1.229          -1.020                 0.483
+    DL MLP         11       209          0.072          0.036         0.038      3.695       -0.600        5.294      -2.291        -2.041          5.303        -0.831          -0.771                 0.489
+GREEDY  EW          9         0          0.051          0.057         0.040      2.700       -0.988        0.799      -4.856        -3.026          1.423        -3.163          -2.018                 0.464
+GREEDY ICW          9         0          0.057          0.050         0.041      2.894       -0.988        0.947      -4.787        -3.102          1.746        -3.022          -2.009                 0.482
+GREEDY MLP          9       177          0.063          0.048         0.036      3.060       -0.976        2.638      -4.069        -3.108          3.524        -2.418          -1.905                 0.479
+
+[2] does it turn into money? (basket vs equal-weight universe)
+   set arm  expected_top_bp  realised_top_bp  gap_top_bp  gross_mean_bp  net_mean_bp  mean_turnover  gross_ann_return  net_ann_return  gross_sharpe  ab_beta  ab_alpha_ann  ab_alpha_t  bench_ann  excess_ann  excess_t  beat_bench_share
+    DL  EW           43.564           32.247     -11.317         29.366       17.270          0.605             0.148           0.087         0.908    0.740        -0.018      -0.444      0.225      -0.077    -1.499             0.469
+    DL ICW           35.154           29.050      -6.104         23.189       12.905          0.514             0.117           0.065         0.748    0.690        -0.038      -0.866      0.225      -0.108    -1.891             0.455
+    DL MLP           43.109           29.929     -13.180         25.644       13.285          0.618             0.129           0.067         0.793    0.723        -0.033      -0.733      0.225      -0.096    -1.715             0.434
+GREEDY  EW           26.689           25.162      -1.526         24.554       11.113          0.672             0.124           0.056         1.019    0.491         0.013       0.311      0.225      -0.101    -1.381             0.469
+GREEDY ICW           26.252           22.672      -3.580         17.659        6.396          0.563             0.089           0.032         0.652    0.563        -0.038      -0.813      0.225      -0.136    -1.972             0.455
+GREEDY MLP           35.319           25.985      -9.334         18.718        4.896          0.691             0.094           0.025         0.653    0.642        -0.050      -1.251      0.225      -0.131    -2.255             0.414
+
+[3] rank agreement between the rules (test period)
+   set   a   b  mean_rank_corr  sd_rank_corr  share_corr_above_0.9  mean_abs_shift_pct  share_shifted_20pct  mean_top_overlap  min_top_overlap  names_per_basket
+    DL  EW ICW           0.894         0.021                 0.421               0.099                0.134             0.618            0.418                78
+    DL  EW MLP           0.886         0.033                 0.377               0.101                0.137             0.653            0.342                78
+    DL ICW MLP           0.935         0.021                 0.936               0.076                0.064             0.679            0.430                78
+GREEDY  EW ICW           0.877         0.030                 0.222               0.102                0.142             0.592            0.380                78
+GREEDY  EW MLP           0.882         0.027                 0.294               0.105                0.148             0.565            0.329                78
+GREEDY ICW MLP           0.909         0.026                 0.619               0.081                0.085             0.665            0.430                78
+
+[4] calibration: expected (train) vs realised (test), bp per 5 days
+   set arm  expected_top_bp  realised_top_bp  gap_top_bp  mae_bp  rank_corr
+    DL  EW             43.6             32.2       -11.3    14.1       -0.1
+    DL ICW             35.2             29.0        -6.1    14.3       -0.7
+    DL MLP             43.1             29.9       -13.2    16.7       -0.6
+GREEDY  EW             26.7             25.2        -1.5    12.4       -0.3
+GREEDY ICW             26.3             22.7        -3.6    12.9       -0.3
+GREEDY MLP             35.3             26.0        -9.3    15.5       -0.8
+
+[5] realised basket return by year, bp per 5 days
+set     DL             GREEDY            
+arm     EW   ICW   MLP     EW   ICW   MLP
+year                                     
+2023   0.9  -3.2  -9.1    1.6  -3.8  -3.3
+2024  38.9  35.5  36.8   33.0  26.8  20.1
+2025  48.9  37.8  49.9   39.6  30.4  39.7
+
+[6] reading
+  slope_* is the cross-sectional conversion: how many bp five days of
+  return a stock gains per 10 percentage points of rank. It is positive
+  on training by construction and the test value says whether that
+  conversion survived. slope_test uses the raw label, i.e. what an
+  equal-weight basket actually earns per unit of rank; slope_w_test
+  repeats it on 1%/99% winsorised labels. When the raw slope is negative
+  and the winsorised one positive, the ranking knows the typical stock
+  while the realised mean is decided by a handful of lottery names it
+  does not hold. ab_beta / ab_alpha_ann split the basket's return into
+  market exposure and what the ranking added on top; a basket with beta
+  above one buys the market twice, not a better ranking.

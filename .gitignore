@@ -1,0 +1,25 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# ---- 本地第三方库（解包在 .pylibs/，不入库）----
+.pylibs/
+
+# ---- 数据：原始行情与处理后文件均可由流水线重建 ----
+data/raw/bars/
+data/processed/
+
+# ---- 论文源文件与 PDF 仅本地保留 ----
+paper/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- 本地临时渲染与字体缓存 ----
+results/.preview*/
+results/.texcfg/
+results/.fccache/
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
